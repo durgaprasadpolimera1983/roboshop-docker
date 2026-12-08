@@ -1,13 +1,13 @@
 services:
   mongodb:
-    image: joindevops/mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
+    image: mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
     build: ./mongodb # Dockerfile exists in this root folder ./mongodb
     container_name: mongodb # --name mongodb
-    volumes:
-    - mongodb-data:/data/db
+    # volumes:
+    # - mongodb-data:/data/db
   catalogue:
     build: ./catalogue
-    image: joindevops/catalogue:1.0.0
+    image: catalogue:1.0.0
     container_name: catalogue
     environment:
       MONGO_URL: mongodb://mongodb:27017/catalogue
@@ -16,10 +16,10 @@ services:
   redis:
     container_name: redis
     image: redis:7.4.12
-    volumes:
-    - redis-data:/data
+    # volumes:
+    # - redis-data:/data
   user:
-    image: joindevops/user:1.0.0
+    image: user:1.0.0
     build: ./user
     container_name: user
     environment:
@@ -90,10 +90,10 @@ services:
 #     - shipping
 #     - payment
 # # docker network create roboshop
-# networks:
-#   default:
-#     driver: bridge
-#     name: roboshop
+networks:
+  default:
+    driver: bridge
+    name: roboshop
 # volumes:
 #   mongodb-data: # docker volume create mongodb-data
 #   redis-data:

@@ -30,7 +30,7 @@ services:
     - mongodb
   cart:
     build: ./cart
-    image: /cart:1.0.0
+    image: cart:1.0.0
     container_name: cart
     environment:
       REDIS_HOST: "redis"

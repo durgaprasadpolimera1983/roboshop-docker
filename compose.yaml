@@ -28,7 +28,7 @@ services:
     depends_on:
     - redis
     - mongodb
-#   cart:
+  cart:
     build: ./cart
     image: /cart:1.0.0
     container_name: cart
